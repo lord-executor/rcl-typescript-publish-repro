@@ -4,6 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <DefaultItemExcludes></DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>
@@ -20,14 +21,16 @@
   </ItemGroup>
 
   
-  <!-- Everything below is the markup from the "Typescript integration" section of the documentation -->
+  <!--
+    Everything below is the markup from the "Typescript integration" section of the documentation, updated with
+    the suggestions from https://github.com/dotnet/AspNetCore.Docs/issues/38126
+  -->
   <!-- https://learn.microsoft.com/en-us/aspnet/core/razor-pages/ui-class?view=aspnetcore-11.0&tabs=visual-studio#typescript-integration -->
 
-  <!-- <PropertyGroup>
-    <TypescriptOutDir>wwwroot</TypescriptOutDir>
+
+  <PropertyGroup>
     <PrepareForBuildDependsOn>
-      CompileTypeScriptWithTSConfig;
-      GetTypeScriptOutputForPublishing;$(PrepareForBuildDependsOn)
+      RunTscCompile;$(PrepareForBuildDependsOn)
     </PrepareForBuildDependsOn>
   </PropertyGroup>
 
@@ -35,6 +38,6 @@
     <ItemGroup>
       <Content Remove="@(Content)" Condition="!Exists('%(FullPath)') And ('%(Extension)' == '.js' Or '%(Extension)' == '.map')" />
     </ItemGroup>
-  </Target> -->
+  </Target>
 
 </Project>

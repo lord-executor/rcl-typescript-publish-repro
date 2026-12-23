@@ -4,5 +4,6 @@
     "module": "es2022",
     "strict": true
   },
-  "include": ["**/*.ts"]
+  "include": ["**/*.ts"],
+  "exclude": ["bin", "obj"]
 }
