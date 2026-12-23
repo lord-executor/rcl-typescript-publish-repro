@@ -2,8 +2,8 @@
   "compilerOptions": {
     "target": "es2022",
     "module": "es2022",
-    "strict": true
+    "strict": true,
+    "rootDir": "./Client"
   },
-  "include": ["**/*.ts"],
-  "exclude": ["bin", "obj"]
+  "include": ["Client/*.ts"],
 }
