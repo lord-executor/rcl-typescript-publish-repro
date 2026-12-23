@@ -1,0 +1,19 @@
+<Project>
+
+    <Target Name="IncludeTypeScriptOutputs"
+            Condition="'$(TypeScriptMSBuildVersion)' != '' AND '$(TypeScriptCompileBlocked)' != 'true' AND '$(NoBuild)' != 'true'"
+            BeforeTargets="ResolveProjectStaticWebAssets"
+            DependsOnTargets="SetTscExecutable;RunTscCompile">
+        <ItemGroup>
+            <!-- tsc reports absolute paths, but the default items are relative and we must not add the same file twice -->
+            <_TypeScriptOutput Include="$([MSBuild]::MakeRelative('$(MSBuildProjectDirectory)', '%(TypeScriptGeneratedFiles.FullPath)'))"
+                               Condition="'@(TypeScriptGeneratedFiles)' != ''" />
+            <_TypeScriptWebRootOutput Include="@(_TypeScriptOutput)" Condition="$([System.String]::Copy('%(Identity)').Replace('\', '/').StartsWith('wwwroot/'))" />
+            <_TypeScriptOutput Remove="@(_TypeScriptWebRootOutput)" />
+
+            <Content Include="@(_TypeScriptWebRootOutput)" Exclude="@(Content)" />
+            <None Include="@(_TypeScriptOutput)" Exclude="@(None);@(Content)" />
+        </ItemGroup>
+    </Target>
+
+</Project>

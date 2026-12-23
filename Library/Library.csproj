@@ -19,4 +19,22 @@
     <None Include="tsconfig.json" />
   </ItemGroup>
 
+  
+  <!-- Everything below is the markup from the "Typescript integration" section of the documentation -->
+  <!-- https://learn.microsoft.com/en-us/aspnet/core/razor-pages/ui-class?view=aspnetcore-11.0&tabs=visual-studio#typescript-integration -->
+
+  <!-- <PropertyGroup>
+    <TypescriptOutDir>wwwroot</TypescriptOutDir>
+    <PrepareForBuildDependsOn>
+      CompileTypeScriptWithTSConfig;
+      GetTypeScriptOutputForPublishing;$(PrepareForBuildDependsOn)
+    </PrepareForBuildDependsOn>
+  </PropertyGroup>
+
+  <Target Name="RemoveDeletedTypeScriptOutputsFromContent" AfterTargets="TypeScriptDeleteCompilerOutput">
+    <ItemGroup>
+      <Content Remove="@(Content)" Condition="!Exists('%(FullPath)') And ('%(Extension)' == '.js' Or '%(Extension)' == '.map')" />
+    </ItemGroup>
+  </Target> -->
+
 </Project>
