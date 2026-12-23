@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Razor">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
@@ -12,29 +12,5 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
   </ItemGroup>
-
-  <ItemGroup>
-    <!-- Only needed at build time. As "Content" it would be published and collide with the ones from other projects. -->
-    <Content Remove="tsconfig.json" />
-    <None Include="tsconfig.json" />
-  </ItemGroup>
-
-  
-  <!-- Everything below is the markup from the "Typescript integration" section of the documentation -->
-  <!-- https://learn.microsoft.com/en-us/aspnet/core/razor-pages/ui-class?view=aspnetcore-11.0&tabs=visual-studio#typescript-integration -->
-
-  <!-- <PropertyGroup>
-    <TypescriptOutDir>wwwroot</TypescriptOutDir>
-    <PrepareForBuildDependsOn>
-      CompileTypeScriptWithTSConfig;
-      GetTypeScriptOutputForPublishing;$(PrepareForBuildDependsOn)
-    </PrepareForBuildDependsOn>
-  </PropertyGroup>
-
-  <Target Name="RemoveDeletedTypeScriptOutputsFromContent" AfterTargets="TypeScriptDeleteCompilerOutput">
-    <ItemGroup>
-      <Content Remove="@(Content)" Condition="!Exists('%(FullPath)') And ('%(Extension)' == '.js' Or '%(Extension)' == '.map')" />
-    </ItemGroup>
-  </Target> -->
 
 </Project>
